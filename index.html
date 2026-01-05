@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لورين | متجر ألعاب الأطفال</title>
+
+<style>
+*{ box-sizing:border-box }
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  background:#ffffff;
+  color:#0f172a;
+}
+
+/* ===== Layout ===== */
+.container{
+  max-width:1200px;
+  margin:auto;
+  padding:80px 20px;
+}
+
+/* ===== Hero Video Banner ===== */
+.hero{
+  position:relative;
+  border-radius:32px;
+  overflow:hidden;
+  min-height:420px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  isolation:isolate;
+  box-shadow:0 30px 80px rgba(0,0,0,.15);
+}
+
+/* Video */
+.hero video{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:-2;
+}
+
+/* Overlay gradient */
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(255,255,255,.92) 0%,
+      rgba(255,255,255,.85) 45%,
+      rgba(255,255,255,.45) 70%,
+      rgba(255,255,255,.10) 100%
+    );
+  z-index:-1;
+}
+
+/* Hero content */
+.hero-content{
+  max-width:520px;
+  padding:40px;
+  text-align:right;
+}
+
+.hero h1{
+  font-size:42px;
+  margin:0 0 14px;
+  line-height:1.2;
+}
+
+.hero p{
+  font-size:17px;
+  color:#475569;
+  margin:0 0 28px;
+  line-height:1.8;
+}
+
+.btn{
+  padding:14px 36px;
+  border:none;
+  border-radius:999px;
+  background:linear-gradient(135deg,#2563eb,#38bdf8);
+  color:#fff;
+  font-size:15px;
+  cursor:pointer;
+  transition:.25s ease;
+  box-shadow:0 14px 34px rgba(37,99,235,.35);
+}
+
+.btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 20px 44px rgba(37,99,235,.45);
+}
+
+/* ===== Sections ===== */
+.section{
+  margin-top:90px;
+}
+
+.section h2{
+  margin-bottom:28px;
+  font-size:24px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:26px;
+}
+
+.card{
+  background:#ffffff;
+  border:1px solid #e5e7eb;
+  border-radius:22px;
+  padding:32px 26px;
+  text-align:center;
+  transition:.25s ease;
+}
+
+.card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 18px 40px rgba(0,0,0,.08);
+}
+
+/* ===== Responsive ===== */
+@media (max-width:900px){
+  .hero{
+    min-height:360px;
+  }
+  .hero h1{
+    font-size:34px;
+  }
+}
+
+@media (max-width:600px){
+  .hero::after{
+    background:rgba(255,255,255,.92);
+  }
+  .hero-content{
+    text-align:center;
+    padding:30px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Header -->
+<div id="header-slot"></div>
+
+<main class="container" id="home">
+
+  <!-- Hero Video Banner -->
+  <section class="hero">
+
+    <video
+      src="media/wt.mp4"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+    ></video>
+
+    <div class="hero-content">
+      <h1>متجر لورين لألعاب الأطفال</h1>
+      <p>
+        عالم مليء بالمرح ✨  
+        ألعاب تعليمية، ممتعة، وآمنة تساعد طفلك على التعلّم والابتكار.
+      </p>
+      <button class="btn">ابدأ التسوق الآن</button>
+    </div>
+
+  </section>
+
+  <!-- Categories -->
+  <section class="section" id="categories">
+    <h2>التصنيفات</h2>
+    <div class="grid">
+      <div class="card">📚 ألعاب تعليمية</div>
+      <div class="card">🧩 تركيب ومكعبات</div>
+      <div class="card">🧸 دمى</div>
+      <div class="card">🚗 سيارات</div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Footer -->
+<div id="footer-slot"></div>
+
+<script>
+"use strict";
+
+/* ===== Load Parts ===== */
+async function loadPart(file, id, callback){
+  try{
+    const res = await fetch(file, { cache:"no-store" });
+    if(!res.ok) throw new Error(file + " not loaded");
+
+    const html = await res.text();
+    const slot = document.getElementById(id);
+    slot.innerHTML = html;
+
+    if(typeof callback === "function") callback();
+  }catch(e){
+    console.error("Load error:", e);
+  }
+}
+
+/* ===== Burger Menu Init (AFTER header loaded) ===== */
+function initBurgerMenu(){
+  const burger = document.getElementById("burgerBtn");
+  const menu   = document.getElementById("mobileMenu");
+  const overlay= document.getElementById("overlay");
+  const close  = document.getElementById("closeMenu");
+
+  if(!burger || !menu || !overlay || !close){
+    console.warn("Burger elements not found");
+    return;
+  }
+
+  function openMenu(){
+    menu.classList.add("open");
+    overlay.classList.add("show");
+    burger.setAttribute("aria-expanded","true");
+  }
+
+  function closeMenu(){
+    menu.classList.remove("open");
+    overlay.classList.remove("show");
+    burger.setAttribute("aria-expanded","false");
+  }
+
+  burger.addEventListener("click", openMenu);
+  close.addEventListener("click", closeMenu);
+  overlay.addEventListener("click", closeMenu);
+
+  menu.querySelectorAll("a").forEach(a=>{
+    a.addEventListener("click", closeMenu);
+  });
+}
+
+/* ===== Load Header & Footer ===== */
+loadPart("header.html","header-slot", initBurgerMenu);
+loadPart("footer.html","footer-slot");
+</script>
+
+</body>
+</html>
